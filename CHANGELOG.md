@@ -2,6 +2,39 @@
 
 All notable changes to `asignua/filament-row-layout` are documented here.
 
+## v1.2.1 - 2026-11-17
+
+- Support e-mail is now support@asign.tech (was support@asign.in.ua).
+
+## v1.2.0 - 2026-11-10
+
+- Requires Filament ^5.11.2; replaced deprecated Filament API calls: Requires Filament ^5.11.2; no deprecated Filament API is used (verified with phpstan-deprecation-rules).
+- Laravel 13 deprecations: the workbench panel uses `PreventRequestForgery` (with a `VerifyCsrfToken` fallback for Laravel 12). Laravel 12 is still supported.
+
+## v1.1.2 - 2026-11-02
+
+- Grid lines: a column with Filament's `wrap()` wraps inside its track instead of being truncated.
+- Grid lines: the header with an aside is laid out like the record — the aside's label beside the lines, not on a
+  row of its own — and an ordinary (not grid) line of that header starts where the record's line does.
+- Screenshots retaken with aligned columns.
+
+## v1.1.1 - 2026-11-02
+
+- Grid lines: the header is shifted left too when the record's line starts before it, so the labels sit exactly
+  above their columns (they were a few pixels off in tables whose record checkbox is narrower than the header's).
+
+## v1.1.0 - 2026-11-02
+
+- `Line::grid()`: the line's columns are aligned across all records of the page and with the header. The line becomes a
+  CSS grid with the same tracks in every record; a column takes its Filament `->width()`, a growing column the free space,
+  any other column the width of its widest cell on the page, measured by a small Alpine component (`row-layout-grid`,
+  loaded only by tables with a grid line). Each line has its own tracks.
+- The header of a table with grid lines shows one row per line, each label above its column.
+
+## v1.0.2 - 2026-11-02
+
+- Translations: German, Spanish, French, Italian, Dutch, Polish, Brazilian Portuguese, Turkish.
+
 ## v1.0.1 - 2026-10-25
 
 - Screenshots and the cover carry the «made in asign» mark; README shows the Stand With Ukraine badge.

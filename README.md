@@ -68,7 +68,7 @@ access to the private Composer repository. See [LICENSE.md](https://github.com/a
 
 - PHP 8.3+
 - Laravel 12 or 13
-- Filament ^5.9
+- Filament ^5.11.2
 
 ## Installation
 
@@ -161,6 +161,43 @@ second line; reordering the columns in the manager reorders them inside their li
 | `visibleFrom('sm'\|'md'\|'lg'\|'xl'\|'2xl'\|null)` | Render the line only from this breakpoint up. |
 | `label(?string $label)` | The line's caption in the header. Default: the labels of its visible columns. |
 | `inlineLabels(bool $condition = true)` | Print each column's label before its value (`Slug: hello-world`). |
+| `grid(bool $condition = true)` | Align the line's columns across all records of the page and with the header — see below. |
+
+## Aligned columns
+
+A line is a row of cells, each as wide as its content, so by default the columns of one record do not sit under the
+columns of the next. `grid()` turns the line into a CSS grid with the **same tracks in every record**, and the header
+draws that line's labels on the same tracks:
+
+```php
+->columns([
+    TextColumn::make('number')->sortable(),
+    TextColumn::make('status')->badge(),
+    TextColumn::make('customer_name')->width('14rem'),
+    TextColumn::make('total')->money('EUR')->alignEnd(),
+    TextColumn::make('city'),
+    TextColumn::make('comment'),
+])
+->rowLayout([
+    Line::make(['number', 'status', 'customer_name', 'total'])->grid()->grow('customer_name'),
+    Line::make(['city', 'comment'])->grid()->grow('comment')->muted()->size('sm'),
+])
+```
+
+Each line has its own tracks: the columns of the first line are aligned with each other, those of the second line with
+each other. The width of a track:
+
+| Column | Track |
+| --- | --- |
+| has `->width()` (Filament's own column method) | exactly that width |
+| is named in `grow()` | the free space of the line, at least its `->width()` if it has one |
+| anything else | its widest cell on the page, header label included — measured in the browser |
+
+The measuring is a small Alpine component, loaded only by tables with a grid line. It runs on load, after every Livewire
+update (pagination, filters, sorting, the column manager) and when the table is resized; the measured widths survive a
+re-render, so the lines do not jump. A cell that does not fit is truncated — unless its column has Filament's `->wrap()`, then it wraps inside its
+track (`Line::wrap()` does not apply to a grid line), the
+column's alignment (`alignEnd()` for amounts) acts inside its track, and on phones a grid line wraps like any other line.
 
 ## Aside
 
@@ -291,6 +328,7 @@ end up inside a link. A column with `disabledClick()` stays a plain element — 
   is reloaded.
 - **Blocks and details need Eloquent records.** A table of plain arrays (`->records()`) gets no chevron, and
   `MetaBlock`, `BadgeGroup`, `ProgressBlock` and `ActionsBlock` render nothing for an array record.
+- In a `grid()` line a column hidden by its own `visibleFrom()` / `hiddenFrom()` keeps an empty track (one gap wide).
 - A `Line::visibleFrom()` line is not counted in the aside's row span, so below that breakpoint the aside never leaves an
   empty row.
 
@@ -308,7 +346,7 @@ includes:
 
 ## Roadmap
 
-- **1.1** — expandable record details (done); density and a table / cards switch are next.
+- **1.1** — expandable record details and aligned columns (`Line::grid()`) (done); density and a table / cards switch are next.
 - **1.2** — sticky columns, column resizing, a sticky header.
 
 ## Testing
