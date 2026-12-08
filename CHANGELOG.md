@@ -2,6 +2,11 @@
 
 All notable changes to `asignua/filament-row-layout` are documented here.
 
+## v1.2.2 - 2026-12-08
+
+- Requires Filament ^5.12.1. Earlier 5.x releases are affected by Filament security advisories (published 2026-11-21 and 2026-11-28), and Composer now refuses to install them, so the lower bound is raised to the first patched release.
+- The test suite also runs with immutable dates (extra CI step).
+
 ## v1.2.1 - 2026-11-17
 
 - Support e-mail is now support@asign.tech (was support@asign.in.ua).
